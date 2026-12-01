@@ -81,6 +81,36 @@ function review(){if(!isAdmin){alert('Committee admins only');return;}
  }else if(remoteStatus==='approved'){e.innerHTML='<h3>Correct an approved match</h3><p>The original official result remains visible while you correct the score. Every action is audited. After correction, resubmit and reapprove to update the official figures.</p><button id="reopen-approved" class="danger">Reopen approved match (admin)</button>';$('#reopen-approved').onclick=async()=>{if(!confirmAction('Reopen an already approved match for correction? The old result stays published until the new result is approved.'))return;try{await rpc('hpl_scorer_reopen_approved',{p_match:match.id});await refreshRemote();e.hidden=true;alert('Correction session opened. Claim scoring control, make a permitted correction in Over History, then resubmit.');}catch(er){reportError(er);}};
  }else{e.innerHTML='<h3>Draft correction</h3><p>When correcting a previously approved match, use Over History to edit permitted deliveries, then resubmit the saved scorecard.</p><button id="resubmit" class="primary">Resubmit corrected match</button>';$('#resubmit').onclick=async()=>{try{await claim();state.performances=buildPerformances();await save();await rpc('hpl_scorer_submit',{p_match:match.id,p_version:remoteVersion});await refreshRemote();e.hidden=true;alert('Corrected match submitted. Admin can now approve.');}catch(er){reportError(er);}};}e.scrollIntoView({block:'nearest'});
 }
+// Match selector accessible even when a completed/live scorecard is displayed.
+const switchButton=$('#switch-match'),switchBox=$('#match-switcher'),switchSelect=$('#switch-fixture');
+switchButton.onclick=()=>{
+  if(!league?.fixtures?.length){alert('No authorised fixtures available. Try Refresh from Supabase.');return;}
+  switchSelect.innerHTML=league.fixtures.filter(f=>f.a&&f.b).map(f=>`<option value="${escape(f.id)}">${escape(team(f.a)?.name||'Team A')} vs ${escape(team(f.b)?.name||'Team B')} · ${escape(f.date||'TBC')}</option>`).join('');
+  if(match?.id)switchSelect.value=match.id;
+  switchBox.hidden=!switchBox.hidden;
+  if(!switchBox.hidden)switchBox.scrollIntoView({block:'nearest',behavior:'smooth'});
+};
+$('#open-selected-fixture').onclick=async()=>{
+  const id=switchSelect.value;
+  if(!id||!league.fixtures.some(f=>f.id===id)){alert('Choose a fixture first.');return;}
+  const info=$('#switch-info');
+  if(match?.id===id){switchBox.hidden=true;return;}
+  info.textContent='Saving current match and opening the selected fixture…';
+  $('#open-selected-fixture').disabled=true;
+  try{
+    await saveChain;
+    // Give up this match's scoring control before moving to another fixture.
+    if(match&&remoteStatus==='live'&&currentController===user?.id){
+      await rpc('hpl_scorer_release',{p_match:match.id});
+    }
+    currentController=null;
+    $('#fixture').value=id;
+    loadSetup(); // Fetches the selected match's independent stored scorecard.
+    switchBox.hidden=true;
+  }catch(e){reportError(e);info.textContent='Could not switch matches. Your current scorecard is still saved.';}
+  finally{$('#open-selected-fixture').disabled=false;}
+};
+
 $('#start').onclick=start;
 $('#review').onclick=review;
 $('#take-control').onclick=async()=>{try{await claim();await refreshRemote();alert('You have scoring control. You can continue this match.');}catch(e){reportError(e);}};
