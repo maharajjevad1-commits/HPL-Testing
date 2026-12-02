@@ -53,8 +53,9 @@ body {
 .bigintro {position:relative;isolation:isolate;overflow:hidden;min-height:228px;
   display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
   padding:35px 39px !important;
-  background:linear-gradient(90deg,#071c32 0%,#0b2947 42%,rgba(13,42,67,.86) 66%,rgba(20,54,79,.42) 100%),
-    url('assets/hpl-landscape.svg') right center/auto 100% no-repeat !important;
+  background:linear-gradient(90deg,#071c32 0%,#071c32 24%,rgba(7,28,50,.98) 36%,rgba(8,32,56,.90) 49%,rgba(8,32,56,.40) 71%,rgba(6,29,50,.14) 100%),
+    linear-gradient(rgba(8,43,79,.40),rgba(4,25,46,.56)),
+    url('assets/hpl-mountain-real.jpg') right 43% / cover no-repeat !important;
   border:1px solid rgba(201,222,235,.55) !important;
   border-radius:20px !important;
   box-shadow:0 20px 42px rgba(2,13,27,.18) !important;
@@ -95,11 +96,11 @@ body {
  .hero-in {gap:13px;}
  .brand-logo {width:56px;height:66px;border-radius:16px 16px 21px 21px !important;}
  .hero h1 {font-size:clamp(24px,6vw,36px);}
- .hero .hpl-wordmark {height:26px;max-width:160px;}
+ .hero .hpl-wordmark {display:none !important;}
  .navbar {gap:3px;padding-top:10px;padding-bottom:10px;}
  .nav-btn {font-size:12px;padding:10px 11px;}
  .bigintro {min-height:195px;padding:25px 21px !important;
-   background:linear-gradient(90deg,rgba(7,27,47,.97),rgba(8,30,52,.83)),url('assets/hpl-landscape.svg') right center/auto 100% no-repeat !important;}
+   background:linear-gradient(90deg,rgba(7,27,47,.98),rgba(7,27,47,.90) 60%,rgba(7,27,47,.63)),linear-gradient(rgba(6,36,68,.32),rgba(2,23,46,.55)),url('assets/hpl-mountain-real.jpg') center 42% / cover no-repeat !important;}
  .bigintro h2 {font-size:26px;}
  .bigintro p {font-size:13px;}
  .bigintro .micro {font-size:11px;}
@@ -108,3 +109,6 @@ body {
  .stat-tile strong {font-size:30px;}
 }
 @media (prefers-reduced-motion:reduce){.team-card,.fixture,.btn{transition:none !important;}}
+
+/* HPL mountain hero polish. Hide duplicate wordmark in the header. */
+.hero .hpl-wordmark {display:none !important;}
