@@ -55,7 +55,7 @@ body {
   padding:35px 39px !important;
   background:linear-gradient(90deg,#071c32 0%,#071c32 24%,rgba(7,28,50,.98) 36%,rgba(8,32,56,.90) 49%,rgba(8,32,56,.40) 71%,rgba(6,29,50,.14) 100%),
     linear-gradient(rgba(8,43,79,.40),rgba(4,25,46,.56)),
-    url('assets/hpl-mountain-real.jpg') right 43% / cover no-repeat !important;
+    url('assets/hpl-mountain-real.jpg') right 30% / 68% auto no-repeat !important;
   border:1px solid rgba(201,222,235,.55) !important;
   border-radius:20px !important;
   box-shadow:0 20px 42px rgba(2,13,27,.18) !important;
