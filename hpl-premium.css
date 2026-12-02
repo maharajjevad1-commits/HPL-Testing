@@ -112,3 +112,12 @@ body {
 
 /* HPL mountain hero polish. Hide duplicate wordmark in the header. */
 .hero .hpl-wordmark {display:none !important;}
+
+/* HPL mountain photo: zoom out on desktop */
+@media (min-width: 761px) {
+  .bigintro {
+    background-size: auto, auto, 65% auto !important;
+    background-position: center, center, right center !important;
+  }
+}
+
