@@ -56,21 +56,54 @@
     });
     select.value = previousValue && [...select.options].some(o=>o.value===previousValue)?previousValue:'current';
   }
+  
   async function goCurrent () {
     select.disabled = true;
+
+    const wasArchived = app.archiveMode;
+    const savedArchive = wasArchived ? structuredClone(app.data) : null;
+    const savedName = archiveName;
+    const savedOption = [...select.options].find(
+      option => option.textContent === savedName + ' (archive)'
+    );
+
     try {
-      // Restore first so cloud reload never shares an archival dataset with editing logic.
       app.archiveMode = false;
       archiveName = null;
-      if (currentData) app.data = structuredClone(currentData);
+
+      if (currentData) {
+        app.data = structuredClone(currentData);
+      }
+
       const ok = await app.loadCloud();
-      if (!ok) throw new Error('Could not reload the current season');
+
+      if (!ok) {
+        throw new Error('Could not reload the current season');
+      }
+
       select.value = 'current';
       await refresh();
       app.render();
-    } catch (e) { app.toast(e.message); }
-    finally { select.disabled = false; }
+
+    } catch (e) {
+      if (wasArchived) {
+        app.archiveMode = true;
+        archiveName = savedName;
+        app.data = savedArchive;
+
+        if (savedOption) {
+          select.value = savedOption.value;
+        }
+      }
+
+      app.render();
+      app.toast('Could not return to current season: ' + e.message);
+
+    } finally {
+      select.disabled = false;
+    }
   }
+
   select.addEventListener('change', async () => {
     const id = select.value;
     if (id === 'current') { await goCurrent(); return; }
